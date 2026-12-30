@@ -1,5 +1,14 @@
 # RPMegaRaider
 
+<!-- rp6502
+preset: llvm-mos/Release
+publish: RPMegaRaider.zip
+frames: 300
+-->
+[![RPMegaRaider](https://jasonfrowe.github.io/RPMegaRaider/RPMegaRaider/screenshot.png)](https://jasonfrowe.github.io/RPMegaRaider/RPMegaRaider/)
+
+▶ **[Play it in your browser](https://jasonfrowe.github.io/RPMegaRaider/RPMegaRaider/)**
+
 Escape the data vault in a retro action-platformer built for RP6502 with llvm-mos.
 
 You play as a raider dropped into a giant scrolling maze full of hostile security drones, power pickups, and one very expensive Terminus reward. Grab points, survive the swarm, and leave through the exit portal when you decide the run is done.
