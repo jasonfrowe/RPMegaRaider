@@ -28,6 +28,20 @@ typedef struct
     uint16_t xram_font_ptr;
 } mode1_config_t;
 
+/* VGA Mode 3: Bitmap */
+
+typedef struct
+{
+    bool x_wrap;
+    bool y_wrap;
+    int16_t x_pos_px;
+    int16_t y_pos_px;
+    int16_t width_px;
+    int16_t height_px;
+    uint16_t xram_data_ptr;
+    uint16_t xram_palette_ptr;
+} mode3_config_t;
+
 /* VGA Mode 2: Tile */
 
 #define xreg_vga_mode2(...) xreg(1, 0, 1, 2, __VA_ARGS__)

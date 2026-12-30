@@ -28,29 +28,28 @@ You play as a raider dropped into a giant scrolling maze full of hostile securit
 
 ## Scoring
 
-- Charge Pack: 1~000
-- Memory Shard: 10~000
-- Terminus pickup: 50~000
-- Exit bonus: 23~000
+- Charge Pack: 1,000
+- Memory Shard: 10,000
+- Terminus pickup: 50,000
+- Exit bonus: 23,000
 - Shield collision penalty: -250
 
-Perfect-score target is 300~000.
+Perfect-score target is 300,000.
 
 ## Controls
 
-Keyboard:
+| Action | Gamepad | Keyboard |
+|---|---|---|
+| Run | Left stick or D-pad | Left, Right |
+| Climb | Left stick or D-pad | Up, Down |
+| Jump | A | Space |
+| Pause | Start | Enter or Esc |
 
-- Arrow Up: climb up ladder
-- Arrow Down: climb down ladder
-- Arrow Left / Arrow Right: move
-- Space: jump
-- Enter: Start (title/game-over transitions)
+The menus work with either: up and down, then Jump or Start. The pause has *Resume*, *End game* and *Quit*; the title has
+*Quit* too.
 
-Gamepad:
-
-- Left stick or D-pad: move and ladder climb
-- A: jump
-- Start: Start (title/game-over transitions)
+The line at the top shows the shield's charges, the score and the shards. Without a charge the next hit is the last.
+The best score is kept in `MEGARAID.DAT`.
 
 ## Build
 
@@ -88,7 +87,8 @@ If your serial or upload target is different, adjust local RP6502 tool settings 
 - src/stream.c: map streaming and ring-buffer commits
 - src/runningman.c: player movement, pickups, collision, win/lose
 - src/enemy.c: enemy behaviors, activation, drawing
-- src/hud.c: title, score, and end-screen rendering
+- src/hud.c: text, and the line at the top
+- src/menus.c: title, pause and end
 - images/: sprite, tile, palette, and maze assets
 - music/: music data
 - tools/: asset and helper generators

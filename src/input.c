@@ -20,19 +20,14 @@ gamepad_t gamepad[GAMEPAD_COUNT];
 uint8_t keystates[KEYBOARD_BYTES] = {0};
 bool handled_key = false;
 
-// Helper for checking if any input is pressed (mainly for demo mode)
-bool is_any_input_pressed(void) {
-    // Check all relevant bits
-    if (is_action_pressed(0, ACTION_THRUST)) return true;
-    if (is_action_pressed(0, ACTION_REVERSE_THRUST)) return true;
-    if (is_action_pressed(0, ACTION_ROTATE_LEFT)) return true;
-    if (is_action_pressed(0, ACTION_ROTATE_RIGHT)) return true;
-    if (is_action_pressed(0, ACTION_FIRE)) return true;
-    if (is_action_pressed(0, ACTION_SUPER_FIRE)) return true;
-    if (is_action_pressed(0, ACTION_PAUSE)) return true;
-    if (is_action_pressed(0, ACTION_RESCUE)) return true;
-    return false;
-}
+uint8_t pressed;
+static uint8_t held;
+static uint8_t repeat_timer;
+static bool swallowing = false;
+
+#define PRESS_DIRECTIONS (PRESS_UP | PRESS_DOWN | PRESS_LEFT | PRESS_RIGHT)
+#define REPEAT_DELAY 24 // frames, until the first
+#define REPEAT_EVERY 6
 
 /**
  * Reset to default button mappings for a specific player
@@ -172,6 +167,45 @@ void init_input_system(void)
     }
 }
 
+static bool is_action_down(uint8_t player_id, GameAction action);
+
+void swallow_buttons(void)
+{
+    swallowing = true;
+    pressed = 0;
+}
+
+static void update_pressed(void)
+{
+    uint8_t now = 0;
+    if (is_action_down(0, ACTION_THRUST)) now |= PRESS_UP;
+    if (is_action_down(0, ACTION_REVERSE_THRUST)) now |= PRESS_DOWN;
+    if (is_action_down(0, ACTION_ROTATE_LEFT)) now |= PRESS_LEFT;
+    if (is_action_down(0, ACTION_ROTATE_RIGHT)) now |= PRESS_RIGHT;
+    if (is_action_down(0, ACTION_FIRE)) now |= PRESS_FIRE;
+    if (is_action_down(0, ACTION_SUPER_FIRE)) now |= PRESS_BACK;
+    if (is_action_down(0, ACTION_PAUSE)) now |= PRESS_PAUSE;
+    if (key(KEY_ESC)) now |= PRESS_ESC;
+    if (gamepad[0].dpad & GP_CONNECTED) {
+        if (gamepad[0].btn0 & GP_BTN_B) now |= PRESS_BACK;
+        if (gamepad[0].btn1 & GP_BTN_HOME) now |= PRESS_PAUSE;
+    }
+
+    if (swallowing) {
+        if (now & ~PRESS_DIRECTIONS) now &= PRESS_DIRECTIONS;
+        else swallowing = false;
+    }
+
+    pressed = now & ~held;
+    if (pressed || !(now & PRESS_DIRECTIONS)) {
+        repeat_timer = REPEAT_DELAY;
+    } else if (--repeat_timer == 0) {
+        repeat_timer = REPEAT_EVERY;
+        pressed = now & PRESS_DIRECTIONS;
+    }
+    held = now;
+}
+
 /**
  * Read keyboard and gamepad input
  */
@@ -199,7 +233,8 @@ void handle_input(void)
         gamepad[i].l2 = RIA.rw0;
         gamepad[i].r2 = RIA.rw0;
     }
-    
+
+    update_pressed();
 }
 
 /**
@@ -216,6 +251,12 @@ bool is_keyboard_action_pressed(GameAction action)
  * Check if a game action is active for a specific player
  */
 bool is_action_pressed(uint8_t player_id, GameAction action)
+{
+    if (swallowing && action >= ACTION_FIRE) return false;
+    return is_action_down(player_id, action);
+}
+
+static bool is_action_down(uint8_t player_id, GameAction action)
 {
     if (player_id >= GAMEPAD_COUNT || action >= ACTION_COUNT) {
         return false;

@@ -26,5 +26,7 @@ void sound_play_shield_hit(void);     // ch 8: 2-note descending impact (highest
 void sound_play_pickup_charge(void);  // ch 8: 3-note ascending arpeggio (lowest prio)
 void sound_play_pickup_shard(void);   // ch 8: 4-note ascending (medium prio)
 void sound_play_terminus(void);       // ch 8: 5-note fanfare (high prio)
+void sound_play_menu_move(void);      // ch 8
+void sound_play_menu_choose(void);    // ch 8
 
 #endif // SOUND_H

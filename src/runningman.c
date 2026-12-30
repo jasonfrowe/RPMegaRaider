@@ -546,6 +546,7 @@ post_movement_checks:
 // ---------------------------------------------------------------------------
 uint8_t runningman_get_shield(void)   { return shield_charges; }
 uint8_t runningman_get_shards(void)   { return shard_count; }
+bool runningman_has_terminus(void)     { return terminus_collected; }
 bool runningman_shield_is_visible(void)
 {
     if (!shield_cooldown_active || immunity_frames == 0u) return true;

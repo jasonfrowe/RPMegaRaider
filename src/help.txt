@@ -1,2 +1,19 @@
-This information is displayed with the HELP and INFO monitor commands.
-Please change it to suit your project.
+MEGA RAIDER
+
+Escape the data vault, with as much of its
+data as you can carry.
+
+               GAMEPAD         KEYBOARD
+Run, climb     Stick or D-pad  Arrows
+Jump           A               Space
+Pause          Start           Enter or Esc
+Menus          Up/Down, A      Up/Down, Space
+
+Quit is on the title and in the pause.
+
+Charge pack  1000, and a charge for the shield
+Shard       10000, there are five
+Terminus    50000, there is one
+Exit        23000, and the run is over
+Drone hit    -250, and a charge of the shield.
+             Without one it's the end.

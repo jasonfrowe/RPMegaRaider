@@ -223,6 +223,17 @@ void sound_play_shield_hit(void)
     start_player_sfx(4, &impact_patch, shield_hit_notes, SHIELD_HIT_NOTES, SHIELD_HIT_NOTE_TICKS, 127);
 }
 
+void sound_play_menu_move(void)
+{
+    static const uint8_t note[1] = { 77 };
+    start_player_sfx(1, &charge_patch, note, 1, 4, 80);
+}
+
+void sound_play_menu_choose(void)
+{
+    start_player_sfx(1, &charge_patch, charge_notes, CHARGE_NOTES, CHARGE_NOTE_TICKS, 90);
+}
+
 void sound_update(uint8_t enemy_mask)
 {
     // --- Jump sequencer (ch 5) ---

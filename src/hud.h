@@ -4,37 +4,45 @@
 #include <stdint.h>
 #include <stdbool.h>
 
+// The colours of the text (hud.c has the palette)
+enum {
+    COL_NONE,    // see-through
+    COL_PANEL,   // back of the panels
+    COL_BAR,     // back of a panel's heading
+    COL_CHOSEN,  // back of the chosen line in a menu
+    COL_DIM,
+    COL_GREY,
+    COL_WHITE,
+    COL_RED,
+    COL_GREEN,
+    COL_YELLOW,
+    COL_CYAN,
+};
+
+// CP437
+#define GLYPH_ARROW_R "\x10"
+#define GLYPH_DIAMOND 0x04
+#define GLYPH_BLOCK   0xFE
+
 // Set up Mode 1 character config in XRAM and register the text plane.
 // Call once during graphics initialisation.
 void hud_init(void);
 
-// Zero all text buffer cells (makes text layer transparent).
-void hud_clear(void);
-
-// Write a string at character grid position (x, y).
-// color is an ANSI palette index (1=red 2=green 3=cyan 4=blue 5=magenta
-// 6=yellow 7=white 9=bright-red 10=bright-green 11=bright-cyan 15=bright-white …).
-// Background index 0 = transparent.
-void hud_draw_text(uint8_t x, uint8_t y, const char *str, uint8_t color);
-
-// Write a string centred on the given row.
-void hud_center_text(uint8_t row, const char *str, uint8_t color);
+// All positions are of characters: 40x30.
+void clear_text_screen(void);
+void text_fill(uint8_t x, uint8_t y, uint8_t w, uint8_t h, uint8_t back);
+void draw_text(uint8_t x, uint8_t y, const char *str, uint8_t color, uint8_t back);
+void draw_score(uint8_t x, uint8_t y, int32_t score, uint8_t color, uint8_t back); // 6 digits
+void draw_pips(uint8_t x, uint8_t y, uint8_t glyph, uint8_t n, uint8_t of, uint8_t color); // on COL_PANEL
+void draw_panel(uint8_t x, uint8_t y, uint8_t w, uint8_t h, const char *heading, uint8_t color);
 
 // Score management.
 void    hud_add_score(int32_t delta);   // clamps to [0, 999999]
 void    hud_reset_score(void);
 int32_t hud_get_score(void);
 
-// Render the current score as "000000" at top-centre (row 0, col 17).
-// Call every vblank while STATE_PLAYING.
-void hud_draw_score(void);
-
-// Render the title screen overlay (call every vblank while STATE_TITLE).
-// vsync is RIA.vsync — used for colour cycling and flashing.
-void hud_draw_title_screen(uint8_t vsync);
-
-// Render the end screen overlay (call every vblank while STATE_GAMEOVER).
-// won == true shows "YOU WIN!", false shows "GAME OVER".
-void hud_draw_end_screen(uint8_t vsync, bool won);
+// The line at the top: the shield's charges, the score and the shards.
+void show_hud(void);   // draws all of it
+void update_hud(void); // draws what's changed
 
 #endif // HUD_H

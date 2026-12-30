@@ -97,11 +97,22 @@
 
 // ---------------------------------------------------------------------------
 // Text overlay (VGA Mode 1, plane 2)
-//   0xA800  Mode1 config struct  ~16 B
-//   0xA810  Text data buffer  3600 B  (40×30 × 3 bytes each: glyph, fg, bg)
+//   0xA800  Mode1 config struct  16 B
+//   0xA810  Text data buffer  2400 B  (40×30 × 2 bytes each: glyph, back << 4 | front)
+// The logo (VGA Mode 3), which has the plane's lines to itself where it is
+//   0xB200  Pixels            5120 B  (256×40 × 4bpp)
+//   0xC600  Palettes            64 B  (the logo's, the text's)
+//   0xC640  Mode3 config        14 B
 // ---------------------------------------------------------------------------
 #define TEXT_MODE1_CFG      0xA800U
 #define TEXT_DATA_BASE      0xA810U
+#define LOGO_DATA           0xB200U
+#define LOGO_PALETTE        0xC600U
+#define TEXT_PALETTE        0xC620U
+#define LOGO_CFG            0xC640U
+#define LOGO_W              256
+#define LOGO_H              40
+#define LOGO_Y              24
 #define TEXT_W              40u         // 320px / 8px font = 40 columns
 #define TEXT_H              30u         // 240px / 8px font = 30 rows
 
@@ -135,7 +146,7 @@
 #define EMP_RADIUS_PX           180
 #define IMMUNITY_FRAMES         60
 #define MAX_SHIELD_CHARGES      5
-#define SHARDS_NEEDED           5
+#define SHARDS_IN_MAZE          5
 #define MAX_ENEMIES             7
 #define ENEMY_RESPAWN_FRAMES    300
 

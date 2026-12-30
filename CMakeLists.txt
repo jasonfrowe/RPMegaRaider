@@ -24,6 +24,7 @@ rp6502_asset(RPMegaRaider 0x13400 images/FG_TILES.BIN)      # FG tileset     →
 rp6502_asset(RPMegaRaider 0x15400 images/BG_TILES.BIN)      # BG tileset     → XRAM 0x5400
 rp6502_asset(RPMegaRaider 0x18400 images/FG_PAL.BIN)        # FG palette     → XRAM 0x8400
 rp6502_asset(RPMegaRaider 0x18420 images/BG_PAL.BIN)        # BG palette     → XRAM 0x8420
+rp6502_asset(RPMegaRaider 0x1B200 images/Logo.bin)          # Logo           → XRAM 0xB200
 rp6502_asset(RPMegaRaider help           src/help.txt)
 rp6502_asset(RPMegaRaider MAZE_FG.BIN    images/MAZE_FG.BIN)
 rp6502_asset(RPMegaRaider MAZE_BG.BIN    images/MAZE_BG.BIN)
@@ -51,6 +52,7 @@ target_sources(RPMegaRaider PRIVATE
     src/stream.c
     src/enemy.c
     src/hud.c
+    src/menus.c
     src/opl.c
     src/instruments.c
     src/sound.c
