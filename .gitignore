@@ -8,3 +8,5 @@ Sprites
 /releases
 .vscode/c_cpp_properties.json
 /old
+/tools/rp6502-*
+/tools/msbasic-*

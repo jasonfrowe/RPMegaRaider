@@ -1,4 +1,5 @@
 #include <rp6502.h>
+#include "xram.h"
 #include <stdint.h>
 #include <stdbool.h>
 #include "constants.h"
@@ -194,7 +195,7 @@ static bool right_wall_hit(int16_t px, int16_t py)
 static void set_frame(uint8_t f)
 {
     unsigned ptr = RUNNING_MAN_DATA + (unsigned)f * FRAME_SIZE;
-    xram0_struct_set(RUNNING_MAN_CONFIG, vga_mode4_sprite_t, xram_sprite_ptr, ptr);
+    xram0_struct_set(RUNNING_MAN_CONFIG, mode4_sprite_t, xram_sprite_ptr, ptr);
     current_frame = f;
 }
 
@@ -229,8 +230,8 @@ void runningman_init(void)
     game_won        = false;
     immunity_frames = 180;  // 3 seconds of starting immunity
     shield_cooldown_active = false;
-    xram0_struct_set(RUNNING_MAN_CONFIG, vga_mode4_sprite_t, x_pos_px, x_pos);
-    xram0_struct_set(RUNNING_MAN_CONFIG, vga_mode4_sprite_t, y_pos_px, y_pos);
+    xram0_struct_set(RUNNING_MAN_CONFIG, mode4_sprite_t, x_pos_px, x_pos);
+    xram0_struct_set(RUNNING_MAN_CONFIG, mode4_sprite_t, y_pos_px, y_pos);
     set_frame(FRAME_IDLE_START);
 }
 

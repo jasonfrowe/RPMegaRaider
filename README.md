@@ -47,25 +47,25 @@ Gamepad:
 
 Requirements:
 
-- llvm-mos SDK in your PATH
-- CMake 3.18+
+- A recent llvm-mos, installed as in the [Picocomputer SDK guide](https://picocomputer.github.io/sdk.html#installing-the-prerequisites)
+- CMake 3.28+
 - Python 3
 - VS Code with CMake Tools and RP6502 tooling
 
 Configure and build:
 
-    cmake -S . -B build/target-native -DCMAKE_BUILD_TYPE=Release
-    cmake --build build/target-native
+    cmake --preset llvm-mos/Release
+    cmake --build --preset llvm-mos/Release
 
 Output package:
 
-- build/target-native/RPMegaRaider.rp6502
+- build/llvm-mos/release/RPMegaRaider/RPMegaRaider.rp6502
 
 ## Run / Deploy
 
 From VS Code:
 
-- Use Start Debugging (F5) to build and upload to hardware.
+- Use Start Debugging (F5) to build and run: RP6502-EMU in the emulator, RP6502-PICO on hardware.
 
 From terminal tools:
 

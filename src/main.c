@@ -1,4 +1,5 @@
 #include <rp6502.h>
+#include "xram.h"
 #include <stdio.h>
 #include <stdbool.h>
 #include "constants.h"
@@ -24,67 +25,67 @@ static void init_graphics(void)
 
     // --- BG tile layer — plane 0 (furthest back) ---
     // OPTIONS: bit3=0 (8×8 tiles), bit[2:0]=2 (4-bit color) => 0x02
-    xram0_struct_set(BG_MODE2_CFG, vga_mode2_config_t, x_wrap,          true);
-    xram0_struct_set(BG_MODE2_CFG, vga_mode2_config_t, y_wrap,          true);
-    xram0_struct_set(BG_MODE2_CFG, vga_mode2_config_t, x_pos_px,        0);
-    xram0_struct_set(BG_MODE2_CFG, vga_mode2_config_t, y_pos_px,        0);
-    xram0_struct_set(BG_MODE2_CFG, vga_mode2_config_t, width_tiles,     RING_W);
-    xram0_struct_set(BG_MODE2_CFG, vga_mode2_config_t, height_tiles,    RING_H);
-    xram0_struct_set(BG_MODE2_CFG, vga_mode2_config_t, xram_data_ptr,    BG_TILEMAP_BASE);
-    xram0_struct_set(BG_MODE2_CFG, vga_mode2_config_t, xram_palette_ptr, BG_PALETTE_BASE);
-    xram0_struct_set(BG_MODE2_CFG, vga_mode2_config_t, xram_tile_ptr,    BG_TILES_BASE);
+    xram0_struct_set(BG_MODE2_CFG, mode2_config_t, x_wrap,          true);
+    xram0_struct_set(BG_MODE2_CFG, mode2_config_t, y_wrap,          true);
+    xram0_struct_set(BG_MODE2_CFG, mode2_config_t, x_pos_px,        0);
+    xram0_struct_set(BG_MODE2_CFG, mode2_config_t, y_pos_px,        0);
+    xram0_struct_set(BG_MODE2_CFG, mode2_config_t, width_tiles,     RING_W);
+    xram0_struct_set(BG_MODE2_CFG, mode2_config_t, height_tiles,    RING_H);
+    xram0_struct_set(BG_MODE2_CFG, mode2_config_t, xram_data_ptr,    BG_TILEMAP_BASE);
+    xram0_struct_set(BG_MODE2_CFG, mode2_config_t, xram_palette_ptr, BG_PALETTE_BASE);
+    xram0_struct_set(BG_MODE2_CFG, mode2_config_t, xram_tile_ptr,    BG_TILES_BASE);
 
-    rc = xreg_vga_mode(2, 0x02, BG_MODE2_CFG, 0, 0, 0);
+    rc = xreg_vga_mode2(0x02, BG_MODE2_CFG, 0, 0, 0);
     if (rc < 0) return;
 
     // --- FG tile layer — plane 1 (collision + visible terrain) ---
-    xram0_struct_set(FG_MODE2_CFG, vga_mode2_config_t, x_wrap,          true);
-    xram0_struct_set(FG_MODE2_CFG, vga_mode2_config_t, y_wrap,          true);
-    xram0_struct_set(FG_MODE2_CFG, vga_mode2_config_t, x_pos_px,        0);
-    xram0_struct_set(FG_MODE2_CFG, vga_mode2_config_t, y_pos_px,        0);
-    xram0_struct_set(FG_MODE2_CFG, vga_mode2_config_t, width_tiles,     RING_W);
-    xram0_struct_set(FG_MODE2_CFG, vga_mode2_config_t, height_tiles,    RING_H);
-    xram0_struct_set(FG_MODE2_CFG, vga_mode2_config_t, xram_data_ptr,    FG_TILEMAP_BASE);
-    xram0_struct_set(FG_MODE2_CFG, vga_mode2_config_t, xram_palette_ptr, FG_PALETTE_BASE);
-    xram0_struct_set(FG_MODE2_CFG, vga_mode2_config_t, xram_tile_ptr,    FG_TILES_BASE);
+    xram0_struct_set(FG_MODE2_CFG, mode2_config_t, x_wrap,          true);
+    xram0_struct_set(FG_MODE2_CFG, mode2_config_t, y_wrap,          true);
+    xram0_struct_set(FG_MODE2_CFG, mode2_config_t, x_pos_px,        0);
+    xram0_struct_set(FG_MODE2_CFG, mode2_config_t, y_pos_px,        0);
+    xram0_struct_set(FG_MODE2_CFG, mode2_config_t, width_tiles,     RING_W);
+    xram0_struct_set(FG_MODE2_CFG, mode2_config_t, height_tiles,    RING_H);
+    xram0_struct_set(FG_MODE2_CFG, mode2_config_t, xram_data_ptr,    FG_TILEMAP_BASE);
+    xram0_struct_set(FG_MODE2_CFG, mode2_config_t, xram_palette_ptr, FG_PALETTE_BASE);
+    xram0_struct_set(FG_MODE2_CFG, mode2_config_t, xram_tile_ptr,    FG_TILES_BASE);
 
-    rc = xreg_vga_mode(2, 0x02, FG_MODE2_CFG, 1, 0, 0);
+    rc = xreg_vga_mode2(0x02, FG_MODE2_CFG, 1, 0, 0);
     if (rc < 0) return;
 
     // --- Sprite layer — plane 2 (player + 7 enemies, contiguous config block) ---
     // Slot 0: player
-    xram0_struct_set(SPRITE_CFG, vga_mode4_sprite_t, x_pos_px,             0);
-    xram0_struct_set(SPRITE_CFG, vga_mode4_sprite_t, y_pos_px,             0);
-    xram0_struct_set(SPRITE_CFG, vga_mode4_sprite_t, xram_sprite_ptr,      PLAYER_SPRITE_BASE);
-    xram0_struct_set(SPRITE_CFG, vga_mode4_sprite_t, log_size,             4); // 16×16
-    xram0_struct_set(SPRITE_CFG, vga_mode4_sprite_t, has_opacity_metadata, false);
+    xram0_struct_set(SPRITE_CFG, mode4_sprite_t, x_pos_px,             0);
+    xram0_struct_set(SPRITE_CFG, mode4_sprite_t, y_pos_px,             0);
+    xram0_struct_set(SPRITE_CFG, mode4_sprite_t, xram_sprite_ptr,      PLAYER_SPRITE_BASE);
+    xram0_struct_set(SPRITE_CFG, mode4_sprite_t, log_size,             4); // 16×16
+    xram0_struct_set(SPRITE_CFG, mode4_sprite_t, has_opacity_metadata, false);
 
     // Slots 1-7: enemies — hidden off-screen initially, positions set by enemy_init
     {
         uint8_t i;
         for (i = 1; i < SHIELD_SLOT; i++) {
             unsigned cfg = ENEMY_CFG(i);
-            xram0_struct_set(cfg, vga_mode4_sprite_t, x_pos_px,             -32);
-            xram0_struct_set(cfg, vga_mode4_sprite_t, y_pos_px,             -32);
-            xram0_struct_set(cfg, vga_mode4_sprite_t, xram_sprite_ptr,      ENEMY_SPRITE_BASE);
-            xram0_struct_set(cfg, vga_mode4_sprite_t, log_size,             4); // 16×16
-            xram0_struct_set(cfg, vga_mode4_sprite_t, has_opacity_metadata, false);
+            xram0_struct_set(cfg, mode4_sprite_t, x_pos_px,             -32);
+            xram0_struct_set(cfg, mode4_sprite_t, y_pos_px,             -32);
+            xram0_struct_set(cfg, mode4_sprite_t, xram_sprite_ptr,      ENEMY_SPRITE_BASE);
+            xram0_struct_set(cfg, mode4_sprite_t, log_size,             4); // 16×16
+            xram0_struct_set(cfg, mode4_sprite_t, has_opacity_metadata, false);
         }
     }
 
     // Slot 8: shield overlay — 32×32 ring sprite, hidden until shield is drawn
     {
         unsigned cfg = ENEMY_CFG(SHIELD_SLOT);
-        xram0_struct_set(cfg, vga_mode4_sprite_t, x_pos_px,             -64);
-        xram0_struct_set(cfg, vga_mode4_sprite_t, y_pos_px,             -64);
-        xram0_struct_set(cfg, vga_mode4_sprite_t, xram_sprite_ptr,      SHIELD_SPRITE_BASE);
-        xram0_struct_set(cfg, vga_mode4_sprite_t, log_size,             5); // 32×32
-        xram0_struct_set(cfg, vga_mode4_sprite_t, has_opacity_metadata, false);
+        xram0_struct_set(cfg, mode4_sprite_t, x_pos_px,             -64);
+        xram0_struct_set(cfg, mode4_sprite_t, y_pos_px,             -64);
+        xram0_struct_set(cfg, mode4_sprite_t, xram_sprite_ptr,      SHIELD_SPRITE_BASE);
+        xram0_struct_set(cfg, mode4_sprite_t, log_size,             5); // 32×32
+        xram0_struct_set(cfg, mode4_sprite_t, has_opacity_metadata, false);
     }
 
     // Register all SPRITE_COUNT sprites with one xreg_vga_mode call.
     // LENGTH = SPRITE_COUNT covers slots 0..SPRITE_COUNT-1 from SPRITE_CFG.
-    rc = xreg_vga_mode(4, 0, SPRITE_CFG, SPRITE_COUNT, 2, 0, 0);
+    rc = xreg_vga_mode4(0, SPRITE_CFG, SPRITE_COUNT, 2, 0, 0);
     if (rc < 0) return;
 
     hud_init();
@@ -161,15 +162,15 @@ int main(void)
             int16_t bg_x = -(int16_t)((s_cam_x / 2) % (RING_W * TILE_W));
             int16_t bg_y = -(int16_t)((s_cam_y / 2) % (RING_H * TILE_H));
 
-            xram0_struct_set(BG_MODE2_CFG, vga_mode2_config_t, x_pos_px, bg_x);
-            xram0_struct_set(BG_MODE2_CFG, vga_mode2_config_t, y_pos_px, bg_y);
-            xram0_struct_set(FG_MODE2_CFG, vga_mode2_config_t, x_pos_px, fg_x);
-            xram0_struct_set(FG_MODE2_CFG, vga_mode2_config_t, y_pos_px, fg_y);
+            xram0_struct_set(BG_MODE2_CFG, mode2_config_t, x_pos_px, bg_x);
+            xram0_struct_set(BG_MODE2_CFG, mode2_config_t, y_pos_px, bg_y);
+            xram0_struct_set(FG_MODE2_CFG, mode2_config_t, x_pos_px, fg_x);
+            xram0_struct_set(FG_MODE2_CFG, mode2_config_t, y_pos_px, fg_y);
 
             int16_t px = runningman_get_x();
             int16_t py = runningman_get_y();
-            xram0_struct_set(SPRITE_CFG, vga_mode4_sprite_t, x_pos_px, (int16_t)(px - s_cam_x));
-            xram0_struct_set(SPRITE_CFG, vga_mode4_sprite_t, y_pos_px, (int16_t)(py - s_cam_y));
+            xram0_struct_set(SPRITE_CFG, mode4_sprite_t, x_pos_px, (int16_t)(px - s_cam_x));
+            xram0_struct_set(SPRITE_CFG, mode4_sprite_t, y_pos_px, (int16_t)(py - s_cam_y));
 
             // Slot 8: shield ring — 32×32, centred -8px around the 16×16 player
             {
@@ -177,15 +178,15 @@ int main(void)
                 unsigned shield_cfg = ENEMY_CFG(SHIELD_SLOT);
                 if (sc > 0u && runningman_shield_is_visible()) {
                     unsigned fidx = (sc >= 3u) ? 0u : (sc == 2u) ? 1u : 2u;
-                    xram0_struct_set(shield_cfg, vga_mode4_sprite_t, x_pos_px,
+                    xram0_struct_set(shield_cfg, mode4_sprite_t, x_pos_px,
                                      (int16_t)((px - s_cam_x) - 8));
-                    xram0_struct_set(shield_cfg, vga_mode4_sprite_t, y_pos_px,
+                    xram0_struct_set(shield_cfg, mode4_sprite_t, y_pos_px,
                                      (int16_t)((py - s_cam_y) - 8));
-                    xram0_struct_set(shield_cfg, vga_mode4_sprite_t, xram_sprite_ptr,
+                    xram0_struct_set(shield_cfg, mode4_sprite_t, xram_sprite_ptr,
                                      (uint16_t)(SHIELD_SPRITE_BASE + fidx * SHIELD_FRAME_SIZE));
                 } else {
-                    xram0_struct_set(shield_cfg, vga_mode4_sprite_t, x_pos_px, -64);
-                    xram0_struct_set(shield_cfg, vga_mode4_sprite_t, y_pos_px, -64);
+                    xram0_struct_set(shield_cfg, mode4_sprite_t, x_pos_px, -64);
+                    xram0_struct_set(shield_cfg, mode4_sprite_t, y_pos_px, -64);
                 }
             }
         }

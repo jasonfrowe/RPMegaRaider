@@ -1,4 +1,5 @@
 #include <rp6502.h>
+#include "xram.h"
 #include <stdint.h>
 #include <stdbool.h>
 #include <string.h>
@@ -52,16 +53,16 @@ static void clear_cells(unsigned addr, uint8_t count)
 
 void hud_init(void)
 {
-    // Write vga_mode1_config_t into XRAM at TEXT_MODE1_CFG.
-    xram0_struct_set(TEXT_MODE1_CFG, vga_mode1_config_t, x_wrap,        false);
-    xram0_struct_set(TEXT_MODE1_CFG, vga_mode1_config_t, y_wrap,        false);
-    xram0_struct_set(TEXT_MODE1_CFG, vga_mode1_config_t, x_pos_px,      0);
-    xram0_struct_set(TEXT_MODE1_CFG, vga_mode1_config_t, y_pos_px,      0);
-    xram0_struct_set(TEXT_MODE1_CFG, vga_mode1_config_t, width_chars,   TEXT_W);
-    xram0_struct_set(TEXT_MODE1_CFG, vga_mode1_config_t, height_chars,  TEXT_H);
-    xram0_struct_set(TEXT_MODE1_CFG, vga_mode1_config_t, xram_data_ptr, TEXT_DATA_BASE);
-    xram0_struct_set(TEXT_MODE1_CFG, vga_mode1_config_t, xram_palette_ptr, 0xFFFF); // system palette
-    xram0_struct_set(TEXT_MODE1_CFG, vga_mode1_config_t, xram_font_ptr,    0xFFFF); // system CP437 font
+    // Write mode1_config_t into XRAM at TEXT_MODE1_CFG.
+    xram0_struct_set(TEXT_MODE1_CFG, mode1_config_t, x_wrap,        false);
+    xram0_struct_set(TEXT_MODE1_CFG, mode1_config_t, y_wrap,        false);
+    xram0_struct_set(TEXT_MODE1_CFG, mode1_config_t, x_pos_px,      0);
+    xram0_struct_set(TEXT_MODE1_CFG, mode1_config_t, y_pos_px,      0);
+    xram0_struct_set(TEXT_MODE1_CFG, mode1_config_t, width_chars,   TEXT_W);
+    xram0_struct_set(TEXT_MODE1_CFG, mode1_config_t, height_chars,  TEXT_H);
+    xram0_struct_set(TEXT_MODE1_CFG, mode1_config_t, xram_data_ptr, TEXT_DATA_BASE);
+    xram0_struct_set(TEXT_MODE1_CFG, mode1_config_t, xram_palette_ptr, 0xFFFF); // system palette
+    xram0_struct_set(TEXT_MODE1_CFG, mode1_config_t, xram_font_ptr,    0xFFFF); // system CP437 font
 
     // Mode 1 (character), options=3 (8-bit color), config at TEXT_MODE1_CFG, plane 2
     xregn(1, 0, 1, 4, 1, 3, TEXT_MODE1_CFG, 2);

@@ -1,4 +1,5 @@
 #include <rp6502.h>
+#include "xram.h"
 #include <stdint.h>
 #include <stdbool.h>
 #include <fcntl.h>
@@ -374,16 +375,16 @@ void enemy_draw_all(int16_t cam_x, int16_t cam_y)
         unsigned cfg = ENEMY_CFG(e->sprite_idx);
 
         if (e->state == DEAD) {
-            xram0_struct_set(cfg, vga_mode4_sprite_t, x_pos_px, -32);
-            xram0_struct_set(cfg, vga_mode4_sprite_t, y_pos_px, -32);
+            xram0_struct_set(cfg, mode4_sprite_t, x_pos_px, -32);
+            xram0_struct_set(cfg, mode4_sprite_t, y_pos_px, -32);
             continue;
         }
 
         int16_t screen_x = (int16_t)(e->x - cam_x);
         int16_t screen_y = (int16_t)(e->y - cam_y);
-        xram0_struct_set(cfg, vga_mode4_sprite_t, x_pos_px, screen_x);
-        xram0_struct_set(cfg, vga_mode4_sprite_t, y_pos_px, screen_y);
-        xram0_struct_set(cfg, vga_mode4_sprite_t, xram_sprite_ptr,
+        xram0_struct_set(cfg, mode4_sprite_t, x_pos_px, screen_x);
+        xram0_struct_set(cfg, mode4_sprite_t, y_pos_px, screen_y);
+        xram0_struct_set(cfg, mode4_sprite_t, xram_sprite_ptr,
                          frame_ptr(e->type, e->anim_frame));
     }
 }

@@ -51,9 +51,9 @@
 //   0x7C00  BG tilemap        2,048 B  (64×32 ring buffer, 1B/tile)
 //   0x8400  FG palette           32 B  (16 × RGB555 LE)
 //   0x8420  BG palette           32 B
-//   0x8440  BG Mode2 config  ~32 B B  (vga_mode2_config_t)
+//   0x8440  BG Mode2 config  ~32 B B  (mode2_config_t)
 //   0x8460  FG Mode2 config      ~32 B
-//   0x8480  Sprite config        ~32 B (vga_mode4_sprite_t)
+//   0x8480  Sprite config        ~32 B (mode4_sprite_t)
 //   0xFF78  Gamepads             40 B  (4 × 10B, system region)
 //   0xFFA0  Keyboard             32 B  (HID keycodes bitfield)
 // ---------------------------------------------------------------------------
@@ -85,7 +85,7 @@
 
 // ---------------------------------------------------------------------------
 // Sprite config slot addressing
-//   sizeof(vga_mode4_sprite_t) = 8 bytes on this platform.
+//   sizeof(mode4_sprite_t) = 8 bytes on this platform.
 //   Slot 0 = player, slots 1-7 = enemies (contiguous, one xreg_vga_mode call).
 // ---------------------------------------------------------------------------
 #define SPRITE_CFG_SIZE     8u
