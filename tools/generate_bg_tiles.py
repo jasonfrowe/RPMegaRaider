@@ -81,28 +81,30 @@ def bg_trace_sw(E, M):
         [M,M,E,0,0,0,0,0],
     ])
 
+# Crosses and vias have only the colors of their traces. In silver, a via looked
+# like a memory shard, and as the background moves at half speed, one that moved.
 def bg_cross(E, M):
     return make_tile([
         [M,E,0,0,0,0,E,M],
         [M,M,E,0,0,E,M,M],
         [E,M,M,E,E,M,M,E],
-        [0,E,M,8,8,M,E,0],
-        [0,0,E,8,8,E,0,0],
-        [0,E,M,8,8,M,E,0],
+        [0,E,M,M,M,M,E,0],
+        [0,0,E,M,M,E,0,0],
+        [0,E,M,M,M,M,E,0],
         [E,M,M,E,E,M,M,E],
         [M,M,E,0,0,E,M,M],
     ])
 
 def bg_via(E, M):
     return make_tile([
-        [0,0,0,8,8,0,0,0],
-        [0,E,M,8,8,M,E,0],
-        [0,M,8,8,8,8,M,0],
-        [8,8,8,0,0,8,8,8],
-        [8,8,8,0,0,8,8,8],
-        [0,M,8,8,8,8,M,0],
-        [0,E,M,8,8,M,E,0],
-        [0,0,0,8,8,0,0,0],
+        [0,0,0,0,0,0,0,0],
+        [0,0,E,M,M,E,0,0],
+        [0,E,M,M,M,M,E,0],
+        [0,M,M,0,0,M,M,0],
+        [0,M,M,0,0,M,M,0],
+        [0,E,M,M,M,M,E,0],
+        [0,0,E,M,M,E,0,0],
+        [0,0,0,0,0,0,0,0],
     ])
 
 def bg_ic_edge_n():

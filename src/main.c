@@ -155,6 +155,7 @@ int main(void)
         // ------------------------------------------------------------------
         stream_commit();
         runningman_flush_tile_writes();
+        stream_animate_shard();
         enemy_draw_all(s_cam_x, s_cam_y);
         {
             int16_t fg_x = -(int16_t)(s_cam_x % (RING_W * TILE_W));

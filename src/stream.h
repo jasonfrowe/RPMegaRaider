@@ -39,4 +39,7 @@ void stream_write_fg_tile(uint16_t wx, uint16_t wy, uint8_t tile);
 uint16_t stream_get_loaded_left(void);
 uint16_t stream_get_loaded_top(void);
 
+// Makes the memory shards pulse, so they stand out. Call once per VBLANK.
+void stream_animate_shard(void);
+
 #endif // STREAM_H
