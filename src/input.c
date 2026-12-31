@@ -94,77 +94,11 @@ void reset_button_mappings(uint8_t player_id)
 }
 
 /**
- * Load joystick configuration from JOYSTICK_CA.DAT (preferred)
- * with fallback to JOYSTICK.DAT for compatibility.
- * Returns true if successful, false otherwise.
- */
-bool load_joystick_config(void)
-{
-    // Ensure this struct matches the one used in gamepad_mapper.c exactly
-    typedef struct {
-        uint8_t action_id;  // This is now the actual GameAction enum value
-        uint8_t field;      // 0=dpad, 1=sticks, 2=btn0, 3=btn1
-        uint8_t mask;       // Bit mask
-    } JoystickMapping;
-    
-    int fd = open("JOYSTICK_CA.DAT", O_RDONLY);
-    if (fd < 0) {
-        fd = open("JOYSTICK.DAT", O_RDONLY);
-    }
-    if (fd < 0) {
-        return false;  // File doesn't exist
-    }
-    
-    // Read number of mappings (first byte of the file)
-    uint8_t num_mappings = 0;
-    if (read(fd, &num_mappings, 1) != 1) {
-        close(fd);
-        return false;
-    }
-    
-    // Read all mapping structures
-    // We expect 9 mappings based on the new tool (UP, DOWN, LEFT, RIGHT, A, B, X, Y, START)
-    JoystickMapping file_mappings[10]; 
-    int bytes_to_read = num_mappings * sizeof(JoystickMapping);
-    if (read(fd, file_mappings, bytes_to_read) != bytes_to_read) {
-        close(fd);
-        return false;
-    }
-    
-    close(fd);
-    
-    // Initialize all to defaults first to ensure a clean state
-    for (uint8_t player = 0; player < GAMEPAD_COUNT; player++) {
-        reset_button_mappings(player);
-    }
-    
-    // Apply loaded mappings for player 0
-    for (uint8_t i = 0; i < num_mappings; i++) {
-        uint8_t action_id = file_mappings[i].action_id;
-        
-        // Safety: ensure the action_id from the file is a valid index for our array
-        // (Assuming ACTION_COUNT is the last element of your GameAction enum)
-        if (action_id < ACTION_COUNT) {
-            button_mappings[0][action_id].gamepad_button = file_mappings[i].field;
-            button_mappings[0][action_id].gamepad_mask = file_mappings[i].mask;
-        }
-    }
-    
-    return true;
-}
-
-/**
  * Initialize input system with default button mappings
  */
 void init_input_system(void)
 {
-    // Try to load joystick configuration from file
-    if (!load_joystick_config()) {
-        // If file doesn't exist or fails to load, use defaults
-        for (uint8_t player = 0; player < GAMEPAD_COUNT; player++) {
-            reset_button_mappings(player);
-        }
-    }
+    for (uint8_t player = 0; player < GAMEPAD_COUNT; player++) reset_button_mappings(player);
 }
 
 static bool is_action_down(uint8_t player_id, GameAction action);
@@ -183,12 +117,12 @@ static void update_pressed(void)
     if (is_action_down(0, ACTION_ROTATE_LEFT)) now |= PRESS_LEFT;
     if (is_action_down(0, ACTION_ROTATE_RIGHT)) now |= PRESS_RIGHT;
     if (is_action_down(0, ACTION_FIRE)) now |= PRESS_FIRE;
-    if (is_action_down(0, ACTION_SUPER_FIRE)) now |= PRESS_BACK;
-    if (is_action_down(0, ACTION_PAUSE)) now |= PRESS_PAUSE;
+    if (key(KEY_BACKSPACE)) now |= PRESS_BACK;
+    if (is_action_down(0, ACTION_PAUSE) || key(KEY_P)) now |= PRESS_PAUSE;
+    if (key(KEY_ENTER)) now |= PRESS_FIRE; // it pauses a game, but on a menu it chooses
     if (key(KEY_ESC)) now |= PRESS_ESC;
     if (gamepad[0].dpad & GP_CONNECTED) {
         if (gamepad[0].btn0 & GP_BTN_B) now |= PRESS_BACK;
-        if (gamepad[0].btn1 & GP_BTN_HOME) now |= PRESS_PAUSE;
     }
 
     if (swallowing) {

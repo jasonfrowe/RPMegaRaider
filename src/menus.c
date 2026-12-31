@@ -151,7 +151,7 @@ void show_title(void)
 MenuAnswer title_menu(void)
 {
     uint8_t before = chosen;
-    if ((pressed & PRESS_ESC) && chosen != TITLE_QUIT) choose(&title, TITLE_QUIT);
+    if ((pressed & (PRESS_ESC | PRESS_BACK)) && chosen != TITLE_QUIT) choose(&title, TITLE_QUIT);
     bool wanted = run_menu(&title);
     if (chosen != before) {
         if (chosen == TITLE_CONTROLS) draw_controls();
@@ -170,8 +170,8 @@ void hide_title(void)
 // ---------------------------------------------------------------------------
 // Pause
 // ---------------------------------------------------------------------------
-static const char *const pause_lines[] = {"RESUME", "END GAME", "QUIT"};
-static const Menu pause = {12, 13, 16, 3, pause_lines};
+static const char *const pause_lines[] = {"RESUME", "TITLE SCREEN"};
+static const Menu pause = {12, 14, 16, 2, pause_lines};
 
 void show_pause(void)
 {
@@ -181,8 +181,9 @@ void show_pause(void)
 
 MenuAnswer pause_menu(void)
 {
-    static const MenuAnswer answers[] = {MENU_RESUME, MENU_END_GAME, MENU_QUIT};
-    if (pressed & (PRESS_ESC | PRESS_BACK)) return MENU_RESUME;
+    static const MenuAnswer answers[] = {MENU_RESUME, MENU_TITLE};
+    // Start goes on, whatever is chosen. (Enter is Start too, but here it chooses)
+    if ((pressed & (PRESS_ESC | PRESS_BACK | PRESS_PAUSE)) && !(pressed & PRESS_FIRE)) return MENU_RESUME;
     return run_menu(&pause) ? answers[chosen] : MENU_NOTHING;
 }
 
@@ -199,6 +200,14 @@ void hide_pause(void)
 
 static uint16_t results_timer;
 
+bool note_best_score(void)
+{
+    if (hud_get_score() <= best_score) return false;
+    best_score = hud_get_score();
+    save_best_score();
+    return true;
+}
+
 void show_results(bool won)
 {
     int32_t score = hud_get_score();
@@ -213,9 +222,7 @@ void show_results(bool won)
     draw_pips(RESULTS_X + 15, RESULTS_Y + 4, GLYPH_DIAMOND, shards, SHARDS_IN_MAZE, COL_GREEN);
     draw_text(RESULTS_X + 2, RESULTS_Y + 6, "TERMINUS", COL_GREY, COL_PANEL);
     draw_text(RESULTS_X + 17, RESULTS_Y + 6, terminus ? "YES" : " NO", terminus ? COL_GREEN : COL_DIM, COL_PANEL);
-    if (score > best_score) {
-        best_score = score;
-        save_best_score();
+    if (note_best_score()) {
         draw_text(RESULTS_X + 3, RESULTS_Y + 8, "NEW BEST SCORE!!", COL_YELLOW, COL_PANEL);
     } else {
         draw_text(RESULTS_X + 2, RESULTS_Y + 8, "BEST", COL_GREY, COL_PANEL);

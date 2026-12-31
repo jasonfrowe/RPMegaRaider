@@ -43,10 +43,10 @@ Perfect-score target is 300,000.
 | Run | Left stick or D-pad | Left, Right |
 | Climb | Left stick or D-pad | Up, Down |
 | Jump | A | Space |
-| Pause | Start | Enter or Esc |
+| Pause | Start | Enter, P or Esc |
 
-The menus work with either: up and down, then Jump or Start. The pause has *Resume*, *End game* and *Quit*; the title has
-*Quit* too.
+The menus work with either: up and down, then Jump or Start. B or Esc goes back. The pause has *Resume* and
+*Title screen*; the title has *Quit*.
 
 The line at the top shows the shield's charges, the score and the shards. Without a charge the next hit is the last.
 The best score is kept in `MEGARAID.DAT`.

@@ -6,10 +6,11 @@ data as you can carry.
                GAMEPAD         KEYBOARD
 Run, climb     Stick or D-pad  Arrows
 Jump           A               Space
-Pause          Start           Enter or Esc
+Pause          Start           Enter, P, Esc
 Menus          Up/Down, A      Up/Down, Space
 
-Quit is on the title and in the pause.
+The pause has the way to the title, and
+the title has Quit.
 
 Charge pack  1000, and a charge for the shield
 Shard       10000, there are five

@@ -258,7 +258,7 @@ static void answer(MenuAnswer a)
     switch (a) {
         case MENU_START:    enter_game(); break;
         case MENU_RESUME:   resume(); break;
-        case MENU_END_GAME: enter_game_over(false); break;
+        case MENU_TITLE:    note_best_score(); reset_game(); enter_title(); break;
         case MENU_QUIT:     quit(); break;
         case MENU_DONE:     reset_game(); enter_title(); break;
         case MENU_NOTHING:  break;

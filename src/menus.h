@@ -9,12 +9,13 @@ typedef enum {
     MENU_NOTHING,
     MENU_START,
     MENU_RESUME,
-    MENU_END_GAME,
+    MENU_TITLE,
     MENU_QUIT,
     MENU_DONE
 } MenuAnswer;
 
 void load_best_score(void);
+bool note_best_score(void); // true if the run's is a new best
 
 // Each has one function that draws it, and one for every frame that it's there.
 void show_title(void);
