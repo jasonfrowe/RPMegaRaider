@@ -87,7 +87,8 @@ static bool run_menu(const Menu *m)
 // ---------------------------------------------------------------------------
 static const char *const title_lines[] = {"START", "CONTROLS", "QUIT"};
 enum { TITLE_START, TITLE_CONTROLS, TITLE_QUIT };
-static const Menu title = {1, 19, 18, 3, title_lines};
+// QUIT is there only if a launcher started us: without one, exit() stops a MiSTer, a Pocket, RetroArch or a web page for good
+static Menu title = {1, 19, 18, 3, title_lines};
 
 #define SIDE_X 20
 #define SIDE_Y 17
@@ -139,6 +140,7 @@ static void draw_controls(void)
 
 void show_title(void)
 {
+    title.count = ria_attr_get(RIA_ATTR_LAUNCHER) > 0 ? 3 : TITLE_QUIT;
     clear_text_screen();
     show_logo();
     draw_panel(1, 17, 18, 12, "ESCAPE THE VAULT", COL_YELLOW);
@@ -151,7 +153,7 @@ void show_title(void)
 MenuAnswer title_menu(void)
 {
     uint8_t before = chosen;
-    if ((pressed & (PRESS_ESC | PRESS_BACK)) && chosen != TITLE_QUIT) choose(&title, TITLE_QUIT);
+    if ((pressed & (PRESS_ESC | PRESS_BACK)) && title.count > TITLE_QUIT && chosen != TITLE_QUIT) choose(&title, TITLE_QUIT);
     bool wanted = run_menu(&title);
     if (chosen != before) {
         if (chosen == TITLE_CONTROLS) draw_controls();

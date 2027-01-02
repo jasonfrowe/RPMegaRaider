@@ -46,7 +46,7 @@ Perfect-score target is 300,000.
 | Pause | Start | Enter, P or Esc |
 
 The menus work with either: up and down, then Jump or Start. B or Esc goes back. The pause has *Resume* and
-*Title screen*; the title has *Quit*.
+*Title screen*; the title has *Quit* if a launcher, such as the [Arcade](https://github.com/jasonfrowe/RP6502_Arcade), started the game.
 
 The line at the top shows the shield's charges, the score and the shards. Without a charge the next hit is the last.
 The best score is kept in `MEGARAID.DAT`.

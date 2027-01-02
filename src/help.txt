@@ -10,7 +10,7 @@ Pause          Start           Enter, P, Esc
 Menus          Up/Down, A      Up/Down, Space
 
 The pause has the way to the title, and
-the title has Quit.
+the title has Quit if a launcher started the game.
 
 Charge pack  1000, and a charge for the shield
 Shard       10000, there are five
